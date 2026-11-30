@@ -2,15 +2,15 @@
 === White Label WP Login ===
 
 Contributors: tfwebsolutions
+Tags: wp-login, custom-login, login, login-customizer, style-login
 Requires at least: 5.2
-Tested up to: 7.0
-Stable tag: 1.3.1
-Version: 1.3.1
-Requires PHP: 7.2
+Tested up to: 7.2
+Stable tag: 1.4.0
+Requires PHP: 7.4
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-An open-source, white label Wordpress login page customization plugin.
+An open-source, white label WordPress login page customization plugin.
 
 == Description ==
 
@@ -52,6 +52,14 @@ Customization options are edited from the Customizer. This can be accessed from 
 This theme, like WordPress, is distributed under the terms of GPL.
 
 == Changelog ==
+
+= 1.4.0 - 2026-11-30 =
+* Fix: Default WordPress logo not displaying when no custom image is uploaded
+* Fix: Logo image URL now escaped correctly
+* Security: Customizer color and image settings are now sanitized on save and output
+* Tweak: Text domain updated to match plugin slug; Customizer labels are now translatable
+* Tweak: Minimum PHP version raised to 7.4 to match WordPress
+* Test: Tested for WordPress version 7.2
 
 = 1.3.1 - 2026-07-24 =
 * Test: Tested for WordPress version 7.0

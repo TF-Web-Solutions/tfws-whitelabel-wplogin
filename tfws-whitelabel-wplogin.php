@@ -2,24 +2,22 @@
 
 namespace TFWebSolutions\WhiteLabelWPLogin;
 
-use WP;
-
 /**
  * Plugin Name:         White Label WP Login
  * Plugin URI:          https://tfwebsolutions.com/products-and-tools/tfws-whitelabel-wplogin/
- * Description:         An open-source, white label Wordpress login page customization plugin.
- * Version:             1.3.1
+ * Description:         An open-source, white label WordPress login page customization plugin.
+ * Version:             1.4.0
  * Requires at least:   5.2
- * Requires PHP:        7.2
+ * Requires PHP:        7.4
  * Author:              TF Web Solutions
  * Author URI:          https://tfwebsolutions.com/
  * License:             GNU General Public License v3 or later.
  * License URI:         https://www.gnu.org/licenses/gpl-3.0.html
- * Tags: wp-login, custom-login, login, login-customizer, wordpress-login, style-login
+ * Text Domain:         white-label-wp-login
  */
 
 
- // Prevent file from being accessed directly
+// Prevent file from being accessed directly
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 // Load Dependencies
@@ -53,10 +51,10 @@ function logo_link_home() {
  * Add a menu item in the admin that links to the Customizer section.
  */
 function add_admin_link() {
-    add_theme_page(
-        __( 'White Label WP Login', 'tfws-whitelabel-wplogin' ),
-        __( 'White Label WP Login', 'tfws-whitelabel-wplogin' ),
-        'manage_options',
-        'customize.php?autofocus[section]=tfws-whitelabel-wplogin'
-    );
+	add_theme_page(
+		__( 'White Label WP Login', 'white-label-wp-login' ),
+		__( 'White Label WP Login', 'white-label-wp-login' ),
+		'manage_options',
+		'customize.php?autofocus[section]=tfws-whitelabel-wplogin'
+	);
 }
