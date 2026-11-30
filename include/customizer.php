@@ -13,248 +13,117 @@ add_action( 'customize_register', __NAMESPACE__ . '\\create_customizer_tab' );
 
 /**
  * Create tab for plugin in Customizer
- * 
+ *
  * @param WP_Customize_Manager $wp_customize
  */
 function create_customizer_tab( $wp_customize ) {
-	$wp_customize->add_section( 'tfws-whitelabel-wplogin',
+	$section = 'tfws-whitelabel-wplogin';
+
+	$wp_customize->add_section( $section,
 		array(
-            'priority'    => 80,
-            'capability'  => 'manage_options',
-			'title'       => 'White Label WP Login',
-			'description' => 'Customize your WP Login Page to match the site.',
+			'priority'    => 80,
+			'capability'  => 'manage_options',
+			'title'       => __( 'White Label WP Login', 'white-label-wp-login' ),
+			'description' => __( 'Customize your WP Login Page to match the site.', 'white-label-wp-login' ),
 		)
 	);
 
 	/**
-	 * Choose the page's background color
-     * 
-     * Default: #F5F5F5 (Off-White)
+	 * Color settings: setting ID suffix => [ default, label, description ]
+	 *
+	 * Setting IDs are unchanged from earlier versions so saved values carry over.
 	 */
-	$wp_customize->add_setting( 'tfws-whitelabel-wplogin-backgroundcolor',
-		array(
-			'default' => '#F5F5F5',
-		)
+	$colors = array(
+		'backgroundcolor' => array(
+			'#F5F5F5', // Off-White
+			__( 'Page Background Color', 'white-label-wp-login' ),
+			__( 'This changes the background color of the page.', 'white-label-wp-login' ),
+		),
+		'buttoncolor' => array(
+			'#084AF3', // Dark Blue
+			__( 'Login Button Color', 'white-label-wp-login' ),
+			__( 'This changes the color of the login button.', 'white-label-wp-login' ),
+		),
+		'buttoncolor-hover' => array(
+			'#4175FC', // Light Blue
+			__( 'Login Button Hover Color', 'white-label-wp-login' ),
+			__( 'This changes the color of the login button when hovering.', 'white-label-wp-login' ),
+		),
+		'buttontextcolor' => array(
+			'#F5F5F5', // Off-White
+			__( 'Login Button Text Color', 'white-label-wp-login' ),
+			__( 'This changes the color of the login button text color.', 'white-label-wp-login' ),
+		),
+		'buttontextcolor-hover' => array(
+			'#F5F5F5', // Off-White
+			__( 'Login Button Text Hover Color', 'white-label-wp-login' ),
+			__( 'This changes the color of the login button text color when hovering.', 'white-label-wp-login' ),
+		),
+		'buttonbordercolor' => array(
+			'#084AF3', // Dark Blue
+			__( 'Login Button Border Color', 'white-label-wp-login' ),
+			__( 'This changes the color of the login button border color.', 'white-label-wp-login' ),
+		),
+		'buttonbordercolor-hover' => array(
+			'#4175FC', // Light Blue
+			__( 'Login Button Border Hover Color', 'white-label-wp-login' ),
+			__( 'This changes the color of the login button border color when hovering.', 'white-label-wp-login' ),
+		),
+		'linkcolor' => array(
+			'#50575e', // Gray
+			__( 'Link Text Color', 'white-label-wp-login' ),
+			__( 'This changes the color of the text on the links under the form.', 'white-label-wp-login' ),
+		),
+		'linkcolor-hover' => array(
+			'#135e96', // WordPress Blue
+			__( 'Link Text Hover Color', 'white-label-wp-login' ),
+			__( 'This changes the color of the text on the links under the form when hovering.', 'white-label-wp-login' ),
+		),
 	);
 
-	$wp_customize->add_control(
-		new WP_Customize_Color_Control(
-			$wp_customize,
-			'tfws-whitelabel-wplogin-backgroundcolor',
+	foreach ( $colors as $suffix => $color ) {
+		list( $default, $label, $description ) = $color;
+		$id = 'tfws-whitelabel-wplogin-' . $suffix;
+
+		$wp_customize->add_setting( $id,
 			array(
-                'settings' => 'tfws-whitelabel-wplogin-backgroundcolor',
-                'section'  => 'tfws-whitelabel-wplogin',
-				'label'    => 'Page Background Color',
-                'description'    => 'This changes the background color of the page.',
+				'default'           => $default,
+				'capability'        => 'manage_options',
+				'sanitize_callback' => 'sanitize_hex_color',
 			)
-		)
-	);
+		);
 
-
-	/**
-	 * Choose login button's color
-     * 
-     * Default: #084AF3 (Dark Blue)
-	 */
-	$wp_customize->add_setting( 'tfws-whitelabel-wplogin-buttoncolor',
-		array(
-			'default' => '#084AF3',
-		)
-	);
-
-	$wp_customize->add_control(
-		new WP_Customize_Color_Control(
-			$wp_customize,
-			'tfws-whitelabel-wplogin-buttoncolor',
-			array(
-                'settings' => 'tfws-whitelabel-wplogin-buttoncolor',
-                'section'  => 'tfws-whitelabel-wplogin',
-				'label'    => 'Login Button Color',
-                'description'    => 'This changes the color of the login button.',
+		$wp_customize->add_control(
+			new WP_Customize_Color_Control(
+				$wp_customize,
+				$id,
+				array(
+					'settings'    => $id,
+					'section'     => $section,
+					'label'       => $label,
+					'description' => $description,
+				)
 			)
-		)
-	);
-
-	/**
-	 * Choose login button's hover color
-     * 
-     * Default: #4175FC (Light Blue)
-	 */
-	$wp_customize->add_setting( 'tfws-whitelabel-wplogin-buttoncolor-hover',
-		array(
-			'default' => '#4175FC',
-		)
-	);
-
-	$wp_customize->add_control(
-		new WP_Customize_Color_Control(
-			$wp_customize,
-			'tfws-whitelabel-wplogin-buttoncolor-hover',
-			array(
-                'settings' => 'tfws-whitelabel-wplogin-buttoncolor-hover',
-                'section'  => 'tfws-whitelabel-wplogin',
-				'label'    => 'Login Button Hover Color',
-                'description'    => 'This changes the color of the login button when hovering.',
-			)
-		)
-	);
-
-	/**
-	 * Choose login button's text color
-     * 
-     * Default: #F5F5F5 (Off-White)
-	 */
-	$wp_customize->add_setting( 'tfws-whitelabel-wplogin-buttontextcolor',
-		array(
-			'default' => '#F5F5F5',
-		)
-	);
-
-	$wp_customize->add_control(
-		new WP_Customize_Color_Control(
-			$wp_customize,
-			'tfws-whitelabel-wplogin-buttontextcolor',
-			array(
-                'settings' => 'tfws-whitelabel-wplogin-buttontextcolor',
-                'section'  => 'tfws-whitelabel-wplogin',
-				'label'    => 'Login Button Text Color',
-                'description'    => 'This changes the color of the login button text color.',
-			)
-		)
-	);
-
-	/**
-	 * Choose login button's text color when hovering
-     * 
-     * Default: #F5F5F5 (Off-White)
-	 */
-	$wp_customize->add_setting( 'tfws-whitelabel-wplogin-buttontextcolor-hover',
-		array(
-			'default' => '#F5F5F5',
-		)
-	);
-
-	$wp_customize->add_control(
-		new WP_Customize_Color_Control(
-			$wp_customize,
-			'tfws-whitelabel-wplogin-buttontextcolor-hover',
-			array(
-                'settings' => 'tfws-whitelabel-wplogin-buttontextcolor-hover',
-                'section'  => 'tfws-whitelabel-wplogin',
-				'label'    => 'Login Button Text Hover Color',
-                'description'    => 'This changes the color of the login button text color when hovering.',
-			)
-		)
-	);
-
-    /**
-	 * Choose login button's border color
-     * 
-     * Default: #084AF3 (Dark Blue)
-	 */
-	$wp_customize->add_setting( 'tfws-whitelabel-wplogin-buttonbordercolor',
-        array(
-            'default' => '#084AF3',
-        )
-    );
-
-    $wp_customize->add_control(
-        new WP_Customize_Color_Control(
-            $wp_customize,
-            'tfws-whitelabel-wplogin-buttonbordercolor',
-            array(
-                'settings' => 'tfws-whitelabel-wplogin-buttonbordercolor',
-                'section'  => 'tfws-whitelabel-wplogin',
-                'label'    => 'Login Button Border Color',
-                'description'    => 'This changes the color of the login button border color.',
-            )
-        )
-    );
-
-    /**
-	 * Choose login button's border hover color 
-     * 
-     * Default: #4175FC (Light Blue)
-	 */
-	$wp_customize->add_setting( 'tfws-whitelabel-wplogin-buttonbordercolor-hover',
-        array(
-            'default' => '#4175FC',
-        )
-    );
-
-    $wp_customize->add_control(
-        new WP_Customize_Color_Control(
-            $wp_customize,
-            'tfws-whitelabel-wplogin-buttonbordercolor-hover',
-            array(
-                'settings' => 'tfws-whitelabel-wplogin-buttonbordercolor-hover',
-                'section'  => 'tfws-whitelabel-wplogin',
-                'label'    => 'Login Button Border Hover Color',
-                'description'    => 'This changes the color of the login button border color when hovering.',
-            )
-        )
-    );
-
-	/**
-	 * Choose link text color
-     * 
-     * Default: #50575e (Gray)
-	 */
-	$wp_customize->add_setting( 'tfws-whitelabel-wplogin-linkcolor',
-		array(
-			'default' => '#50575e',
-		)
-	);
-
-	$wp_customize->add_control(
-		new WP_Customize_Color_Control(
-			$wp_customize,
-			'tfws-whitelabel-wplogin-linkcolor',
-			array(
-                'settings' => 'tfws-whitelabel-wplogin-linkcolor',
-                'section'  => 'tfws-whitelabel-wplogin',
-				'label'    => 'Link Text Color',
-                'description'    => 'This changes the color of the text on the links under the form.',
-			)
-		)
-	);
-
-	/**
-	 * Choose link text hover color
-     * 
-     * Default: #135e96 (Wordpress Blue)
-	 */
-	$wp_customize->add_setting( 'tfws-whitelabel-wplogin-linkcolor-hover',
-		array(
-			'default' => '#135e96',
-		)
-	);
-
-	$wp_customize->add_control(
-		new WP_Customize_Color_Control(
-			$wp_customize,
-			'tfws-whitelabel-wplogin-linkcolor-hover',
-			array(
-                'settings' => 'tfws-whitelabel-wplogin-linkcolor-hover',
-                'section'  => 'tfws-whitelabel-wplogin',
-				'label'    => 'Link Text Hover Color',
-                'description'    => 'This changes the color of the text on the links under the form when hovering.',
-			)
-		)
-	);
+		);
+	}
 
 	/**
 	 * Upload image to replace default WP Logo
 	 */
-	$wp_customize->add_setting( 'tfws-whitelabel-wplogin-loginimage' );
+	$wp_customize->add_setting( 'tfws-whitelabel-wplogin-loginimage',
+		array(
+			'capability'        => 'manage_options',
+			'sanitize_callback' => 'esc_url_raw',
+		)
+	);
 
 	$wp_customize->add_control(
 		new WP_Customize_Image_Control(
 			$wp_customize,
 			'tfws-whitelabel-wplogin-loginimage',
 			array(
-				'label'       => 'Upload an image',
-				'section'     => 'tfws-whitelabel-wplogin',
+				'label'       => __( 'Upload an image', 'white-label-wp-login' ),
+				'section'     => $section,
 				'settings'    => 'tfws-whitelabel-wplogin-loginimage',
 				'flex_width'  => false,
 				'flex_height' => true,
@@ -263,5 +132,4 @@ function create_customizer_tab( $wp_customize ) {
 			)
 		)
 	);
-
 }
